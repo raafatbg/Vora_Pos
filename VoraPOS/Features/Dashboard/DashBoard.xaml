@@ -1,0 +1,71 @@
+﻿<Page x:Class="VoraPOS.Features.Dashboard.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:VoraPOS.Features.Dashboard"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Dashboard"
+      Background="#F8F9FA">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <UniformGrid Grid.Row="0" Columns="3" Margin="0,0,0,20">
+            <Border Background="White" CornerRadius="15" Margin="10" Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" Opacity="0.05" ShadowDepth="2"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Total Sales (Today)" Foreground="#95A5A6" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="lblTodaySales" Text="0 L.L." Foreground="#2D6A4F" FontSize="24" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" CornerRadius="15" Margin="10" Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" Opacity="0.05" ShadowDepth="2"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Low Stock Items" Foreground="#95A5A6" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="lblLowStock" Text="0" Foreground="#E74C3C" FontSize="24" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" CornerRadius="15" Margin="10" Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" Opacity="0.05" ShadowDepth="2"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Transactions" Foreground="#95A5A6" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="lblTransactions" Text="0" Foreground="#1B4332" FontSize="24" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="15" Margin="10" Padding="20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" Opacity="0.05" ShadowDepth="2"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Recent Sales Activity" FontSize="18" FontWeight="Bold" Foreground="#1B4332" Margin="0,0,0,15"/>
+                <DataGrid Grid.Row="1" x:Name="dgRecentSales" AutoGenerateColumns="False" IsReadOnly="True" 
+                          HeadersVisibility="Column" GridLinesVisibility="None" Background="Transparent" BorderThickness="0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Time" Binding="{Binding SaleDate, StringFormat=\{0:HH:mm\}}" Width="100"/>
+                        <DataGridTextColumn Header="Total Amount" Binding="{Binding TotalAmount, StringFormat=\{0:N0\} L.L.}" Width="*"/>
+                        <DataGridTextColumn Header="Payment" Binding="{Binding PaymentMethod}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
