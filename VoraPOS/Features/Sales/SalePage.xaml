@@ -1,0 +1,139 @@
+﻿<Page x:Class="VoraPOS.Features.Sales.SalePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="720" d:DesignWidth="1100"
+      Title="Sales History" Background="#F8FAFC">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Sales History" FontSize="28" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock Text="View and manage all past transactions" Foreground="#64748B" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="btnNewSale" Content="+ NEW SALE" Click="NewSale_Click" 
+                        Background="#10B981" Foreground="White" FontWeight="Bold"
+                        Padding="20,0" Height="45" Margin="0,0,15,0" Cursor="Hand" BorderThickness="0">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <Border Background="White" CornerRadius="12" Padding="20,10" Margin="0,0,15,0" MinWidth="160">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="15" Opacity="0.05" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Today's Volume" FontSize="11" Foreground="#64748B" FontWeight="Medium"/>
+                        <TextBlock x:Name="lblTodayTotalUSD" Text="$0.00" FontSize="18" FontWeight="Bold" Foreground="#10B981" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="lblTodayTotalLL" Text="0 L.L." FontSize="13" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,1,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="12" Padding="20,10" MinWidth="120">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="15" Opacity="0.05" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Total Orders" FontSize="11" Foreground="#64748B" FontWeight="Medium"/>
+                        <TextBlock x:Name="lblOrderCount" Text="0" FontSize="18" FontWeight="Bold" Foreground="#6366F1" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="20" Padding="20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20" Opacity="0.05" ShadowDepth="4"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,20">
+                    <Border Background="#F1F5F9" CornerRadius="8" Padding="15,0" Width="350" HorizontalAlignment="Left">
+                        <Grid>
+                            <TextBox x:Name="txtSearchSales" BorderThickness="0" Background="Transparent" 
+                                     VerticalContentAlignment="Center" Height="40" FontSize="14"
+                                     TextChanged="txtSearchSales_TextChanged"/>
+                            <TextBlock IsHitTestVisible="False" Text="Search by Sale ID..." VerticalAlignment="Center" 
+                                       Foreground="#94A3B8" Margin="2,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=txtSearchSales}" Value="">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+
+                    <Button Content="Refresh" DockPanel.Dock="Right" Background="Transparent" Foreground="#6366F1" 
+                            FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" Click="Refresh_Click" HorizontalAlignment="Right"/>
+                </DockPanel>
+
+                <DataGrid Grid.Row="1" x:Name="dgSalesHistory" AutoGenerateColumns="False" 
+                          HeadersVisibility="Column" Background="Transparent" BorderThickness="0"
+                          CanUserAddRows="False" IsReadOnly="True" GridLinesVisibility="None" RowHeight="50">
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#F8FAFC"/>
+                            <Setter Property="Foreground" Value="#64748B"/>
+                            <Setter Property="Padding" Value="12,10"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                        </Style>
+
+                        <Style x:Key="AmountColumnStyle" TargetType="TextBlock">
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Foreground" Value="#0F172A"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Margin" Value="12,0"/>
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Sale ID" Binding="{Binding SaleID}" Width="100"/>
+                        <DataGridTextColumn Header="Date &amp; Time" Binding="{Binding SaleDate, StringFormat='\{0:dd/MM/yyyy HH:mm\}'}" Width="*"/>
+                        <DataGridTextColumn Header="Customer" Binding="{Binding CustomerID}" Width="120"/>
+
+                        <DataGridTextColumn Header="Total ($)" Binding="{Binding TotalAmount, StringFormat=$\{0:N2\}}" Width="140" ElementStyle="{StaticResource AmountColumnStyle}"/>
+                        <DataGridTextColumn Header="Total (L.L.)" Binding="{Binding TotalAmountLL, StringFormat=\{0:N0\} L.L.}" Width="160" ElementStyle="{StaticResource AmountColumnStyle}"/>
+
+                        <DataGridTemplateColumn Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Details" Foreground="#6366F1" Background="Transparent" 
+                                            BorderThickness="0" FontWeight="Medium" Click="ViewDetails_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

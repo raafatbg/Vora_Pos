@@ -16,7 +16,20 @@ namespace VoraPOS.Core.models
 
         // Helper property to show Category Name in the UI (optional)
         public string? CategoryName { get; set; }
+
+        // --- NEW: Calculated property for Lebanese Lira ---
+        public decimal SalePriceLL
+        {
+            get
+            {
+                // Using 89,500 L.L. as the standard rate. 
+                // The 'm' denotes a decimal value in C#.
+                decimal exchangeRate = 89500m;
+                return SalePrice * exchangeRate;
+            }
+        }
     }
+
     public class Category
     {
         public int CategoryID { get; set; }
@@ -30,5 +43,15 @@ namespace VoraPOS.Core.models
         public string ServiceName { get; set; } = string.Empty;
         public decimal Price { get; set; }
         public int CategoryID { get; set; }
+
+        // --- NEW: Calculated property for Services in L.L. ---
+        public decimal PriceLL
+        {
+            get
+            {
+                decimal exchangeRate = 89500m;
+                return Price * exchangeRate;
+            }
+        }
     }
 }

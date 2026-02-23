@@ -20,30 +20,44 @@ namespace VoraPOS.Features.Dashboard
         {
             try
             {
-                // 1. Get Today's Sales Total
+                // 1. Get Today's Sales Total (Base USD)
+                // Uses dbo.Sales table from your Vora_stage1 DB
                 string salesSql = "SELECT ISNULL(SUM(TotalAmount), 0) FROM dbo.Sales WHERE CAST(SaleDate AS DATE) = CAST(GETDATE() AS DATE)";
-                var totalSales = DatabaseHelper.LoadData<decimal>(salesSql).FirstOrDefault();
-                lblTodaySales.Text = $"{totalSales:N0} L.L.";
+#pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.
+                decimal totalSalesUSD = DatabaseHelper.ExecuteScalar<decimal>(salesSql, null);
+#pragma warning restore CS8625 // Cannot convert null literal to non-nullable reference type.
 
-                // 2. Get Low Stock Count (Items below 5 units) from the Inventory table
-                string stockSql = "SELECT COUNT(*) FROM dbo.Inventory WHERE StockQuantity < 5";
-                var lowStock = DatabaseHelper.LoadData<int>(stockSql).FirstOrDefault();
+                // Calculate L.L. equivalent
+                decimal exchangeRate = 89500m;
+                decimal totalSalesLL = totalSalesUSD * exchangeRate;
+
+                // Update both labels
+                lblTodaySalesUSD.Text = $"${totalSalesUSD:N2}";
+                lblTodaySalesLL.Text = $"{totalSalesLL:N0} L.L.";
+
+                // 2. Get Low Stock Count (Items below 5 units)
+                string stockSql = "SELECT COUNT(*) FROM dbo.Products WHERE StockQuantity < 5";
+#pragma warning disable CS8625 
+                int lowStock = DatabaseHelper.ExecuteScalar<int>(stockSql, null);
+#pragma warning restore CS8625 
                 lblLowStock.Text = lowStock.ToString();
 
                 // 3. Get Transaction Count for Today
                 string transSql = "SELECT COUNT(*) FROM dbo.Sales WHERE CAST(SaleDate AS DATE) = CAST(GETDATE() AS DATE)";
-                var transCount = DatabaseHelper.LoadData<int>(transSql).FirstOrDefault();
+#pragma warning disable CS8625 
+                int transCount = DatabaseHelper.ExecuteScalar<int>(transSql, null);
+#pragma warning restore CS8625 
                 lblTransactions.Text = transCount.ToString();
 
-                // 4. Get Recent Sales List
-                string recentSql = "SELECT TOP 10 * FROM dbo.Sales ORDER BY SaleDate DESC";
-                var recentSales = DatabaseHelper.LoadData<dynamic>(recentSql);
+                // 4. Get Recent Sales List for the DataGrid
+                string recentSql = "SELECT TOP 10 SaleID, SaleDate, TotalAmount FROM dbo.Sales ORDER BY SaleDate DESC";
+                List<Sale> recentSales = DatabaseHelper.LoadData<Sale>(recentSql);
                 dgRecentSales.ItemsSource = recentSales;
             }
             catch (Exception ex)
             {
-                // Log error if needed for debugging
-                System.Diagnostics.Debug.WriteLine($"Dashboard Error: {ex.Message}");
+                // Grounded error handling for your Windows 11 environment
+                MessageBox.Show($"Database Connection Error: {ex.Message}", "VoraPOS", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

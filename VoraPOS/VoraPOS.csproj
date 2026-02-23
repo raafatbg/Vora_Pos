@@ -18,11 +18,4 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Features\Expenses\" />
-    <Folder Include="Features\Employee\" />
-    <Folder Include="Features\Reports\" />
-    <Folder Include="Features\Services\" />
-  </ItemGroup>
-
 </Project>

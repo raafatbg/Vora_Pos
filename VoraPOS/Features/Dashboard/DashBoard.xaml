@@ -22,7 +22,8 @@
                 </Border.Effect>
                 <StackPanel>
                     <TextBlock Text="Total Sales (Today)" Foreground="#95A5A6" FontSize="14" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="lblTodaySales" Text="0 L.L." Foreground="#2D6A4F" FontSize="24" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="lblTodaySalesUSD" Text="$0.00" Foreground="#2D6A4F" FontSize="24" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="lblTodaySalesLL" Text="0 L.L." Foreground="#95A5A6" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0"/>
                 </StackPanel>
             </Border>
 
@@ -57,12 +58,26 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="Recent Sales Activity" FontSize="18" FontWeight="Bold" Foreground="#1B4332" Margin="0,0,0,15"/>
+
                 <DataGrid Grid.Row="1" x:Name="dgRecentSales" AutoGenerateColumns="False" IsReadOnly="True" 
                           HeadersVisibility="Column" GridLinesVisibility="None" Background="Transparent" BorderThickness="0">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Time" Binding="{Binding SaleDate, StringFormat=\{0:HH:mm\}}" Width="100"/>
-                        <DataGridTextColumn Header="Total Amount" Binding="{Binding TotalAmount, StringFormat=\{0:N0\} L.L.}" Width="*"/>
-                        <DataGridTextColumn Header="Payment" Binding="{Binding PaymentMethod}" Width="150"/>
+                        <DataGridTextColumn Header="Total ($)" Binding="{Binding TotalAmount, StringFormat=$\{0:N2\}}" Width="120">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Total (L.L.)" Binding="{Binding TotalAmountLL, StringFormat=\{0:N0\} L.L.}" Width="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Payment" Binding="{Binding PaymentMethod}" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
